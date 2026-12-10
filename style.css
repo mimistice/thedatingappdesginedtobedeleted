@@ -1,18 +1,16 @@
 body {
     margin: 0;
-    background: rgb(234, 195, 223);
+    background: lightgray;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-    gap: 0;
+    height: 100dvh;
 }
 
 img {
-    height: 80vh;
     width: auto;
-    margin: 0;
-    padding: 0;
+    max-width: 48%;
+    max-height: 80vh;
     cursor: pointer;
 }
 
@@ -22,10 +20,29 @@ img:not([src]) {
 
 p {
     position: fixed;
-    bottom: 20px;
+    bottom: 30px;
     left: 0;
     width: 100%;
     text-align: center;
-    font-family: Arial, sans-serif;
+    font-family: monospace;
     font-size: 12px;
+}
+
+/* iPhone layout */
+
+@media (max-width: 600px) {
+
+    img {
+        max-width: 50%;
+    }
+
+    img:only-of-type,
+    img:not([src]) + img {
+        max-width: 90%;
+    }
+
+    p {
+        font-size: 11px;
+        bottom: 40px;
+    }
 }
